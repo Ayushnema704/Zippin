@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 210 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 190 85% 55%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 5% 96%;
+    --secondary-foreground: 210 5% 9%;
+    --muted: 210 5% 96%;
+    --muted-foreground: 210 4% 45%;
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 6% 90%;
+    --input: 210 5% 93%;
+    --ring: 190 80% 48%;
+    --radius: 0.8rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --shadow-light: 10px 10px 20px rgba(209, 213, 219, 0.7);
+    --shadow-dark: -10px -10px 20px rgba(255, 255, 255, 0.8);
+    --shadow-light-inset: inset 5px 5px 10px rgba(209, 213, 219, 0.7);
+    --shadow-dark-inset: inset -5px -5px 10px rgba(255, 255, 255, 0.8);
+  }
+
+  .dark {
+    --background: 210 6% 10%;
+    --foreground: 0 0% 98%;
+    --card: 210 6% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 210 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 190 85% 55%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 4% 16%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 210 4% 16%;
+    --muted-foreground: 210 5% 65%;
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 4% 16%;
+    --input: 210 4% 13%;
+    --ring: 190 80% 48%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --shadow-light: 10px 10px 20px rgba(0, 0, 0, 0.3);
+    --shadow-dark: -10px -10px 20px rgba(45, 45, 45, 0.3);
+    --shadow-light-inset: inset 5px 5px 10px rgba(0, 0, 0, 0.3);
+    --shadow-dark-inset: inset -5px -5px 10px rgba(45, 45, 45, 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'PT Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  .scanner-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75%;
+    height: 75%;
+  }
+
+  .scanner-overlay::before,
+  .scanner-overlay::after,
+  .scanner-overlay > div::before,
+  .scanner-overlay > div::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-color: white;
+    border-style: solid;
+  }
+
+  .scanner-overlay::before {
+    top: 0;
+    left: 0;
+    border-width: 5px 0 0 5px;
+  }
+  .scanner-overlay::after {
+    top: 0;
+    right: 0;
+    border-width: 5px 5px 0 0;
+  }
+  .scanner-overlay > div::before {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 5px 5px;
+  }
+  .scanner-overlay > div::after {
+    bottom: 0;
+    right: 0;
+    border-width: 0 5px 5px 0;
+  }
+
+  .scanner-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      hsl(var(--primary) / 0.8),
+      transparent
+    );
+    box-shadow: 0 0 10px hsl(var(--primary));
+    animation: scan-vertical 3s infinite linear;
+  }
+
+  @keyframes scan-vertical {
+    0% { top: 0; }
+    100% { top: 100%; }
+  }
+
+
+  .scale-in {
+    animation: scale-in 0.3s ease-out forwards;
+  }
+
+  @keyframes scale-in {
+    from {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .neu-press {
+    animation: neu-press 0.2s ease-in-out forwards;
+  }
+
+  @keyframes neu-press {
+    0% {
+      box-shadow: var(--shadow-light), var(--shadow-dark);
+    }
+    100% {
+      box-shadow: var(--shadow-light-inset), var(--shadow-dark-inset);
+    }
+  }
+  
+  .perspective-container {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .shadow-neu-sm {
+    box-shadow: 2px 2px 5px rgba(209, 213, 219, 0.7), -2px -2px 5px rgba(255, 255, 255, 0.8);
+  }
+  .dark .shadow-neu-sm {
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3), -2px -2px 5px rgba(45, 45, 45, 0.3);
+  }
+
+  .shadow-neu-md {
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+  }
+  
+  .shadow-neu-lg {
+    box-shadow: 12px 12px 24px rgba(209, 213, 219, 0.7), -12px -12px 24px rgba(255, 255, 255, 0.8);
+  }
+  .dark .shadow-neu-lg {
+    box-shadow: 12px 12px 24px rgba(0, 0, 0, 0.3), -12px -12px 24px rgba(45, 45, 45, 0.3);
+  }
+
+  .qr-anim-dot-container {
+    @apply flex items-center justify-center;
+  }
+  .qr-anim-dot {
+    @apply w-1.5 h-1.5 rounded-full bg-primary/70 scale-0;
+    animation: qr-dot-fade 1.5s ease-in-out infinite;
+  }
+
+  @keyframes qr-dot-fade {
+    0%, 100% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1); opacity: 1; }
+  }
+
+  [data-pattern="0"] .qr-anim-dot-container:nth-child(7n + 1) .qr-anim-dot,
+  [data-pattern="1"] .qr-anim-dot-container:nth-child(7n + 3) .qr-anim-dot,
+  [data-pattern="2"] .qr-anim-dot-container:nth-child(5n + 2) .qr-anim-dot,
+  [data-pattern="3"] .qr-anim-dot-container:nth-child(4n + 4) .qr-anim-dot {
+    animation-delay: 0s;
+  }
+  
+  [data-pattern="0"] .qr-anim-dot-container:nth-child(7n + 2) .qr-anim-dot,
+  [data-pattern="1"] .qr-anim-dot-container:nth-child(7n + 4) .qr-anim-dot,
+  [data-pattern="2"] .qr-anim-dot-container:nth-child(5n + 3) .qr-anim-dot,
+  [data-pattern="3"] .qr-anim-dot-container:nth-child(4n + 1) .qr-anim-dot {
+    animation-delay: 0.2s;
+  }
+  
+  [data-pattern="0"] .qr-anim-dot-container:nth-child(7n + 3) .qr-anim-dot,
+  [data-pattern="1"] .qr-anim-dot-container:nth-child(7n + 5) .qr-anim-dot,
+  [data-pattern="2"] .qr-anim-dot-container:nth-child(5n + 4) .qr-anim-dot,
+  [data-pattern="3"] .qr-anim-dot-container:nth-child(4n + 2) .qr-anim-dot {
+    animation-delay: 0.4s;
+  }
+
+  [data-pattern="0"] .qr-anim-dot-container:nth-child(7n + 4) .qr-anim-dot,
+  [data-pattern="1"] .qr-anim-dot-container:nth-child(7n + 6) .qr-anim-dot,
+  [data-pattern="2"] .qr-anim-dot-container:nth-child(5n + 5) .qr-anim-dot,
+  [data-pattern="3"] .qr-anim-dot-container:nth-child(4n + 3) .qr-anim-dot {
+    animation-delay: 0.6s;
+  }
+
+  [data-pattern="0"] .qr-anim-dot-container:nth-child(7n + 5) .qr-anim-dot,
+  [data-pattern="1"] .qr-anim-dot-container:nth-child(7n + 0) .qr-anim-dot,
+  [data-pattern="2"] .qr-anim-dot-container:nth-child(5n + 1) .qr-anim-dot {
+    animation-delay: 0.8s;
+  }
+
+  [data-pattern="0"] .qr-anim-dot-container:nth-child(7n + 6) .qr-anim-dot,
+  [data-pattern="1"] .qr-anim-dot-container:nth-child(7n + 2) .qr-anim-dot,
+  [data-pattern="2"] .qr-anim-dot-container:nth-child(5n + 0) .qr-anim-dot {
+    animation-delay: 1s;
+  }
+}

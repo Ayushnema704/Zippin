@@ -1,0 +1,16 @@
+{
+  "placeholderImages": [
+    {
+      "id": "zippin-logo",
+      "description": "The Zippin app logo, an abstract representation of a QR code and a checkmark.",
+      "imageUrl": "https://picsum.photos/seed/101/200/200",
+      "imageHint": "abstract logo"
+    },
+    {
+      "id": "scanner-bg",
+      "description": "A blurred background image simulating a classroom environment for the QR scanner view.",
+      "imageUrl": "https://picsum.photos/seed/102/800/600",
+      "imageHint": "blur classroom"
+    }
+  ]
+}
